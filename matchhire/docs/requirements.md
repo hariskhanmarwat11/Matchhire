@@ -1,0 +1,2 @@
+# Requirements
+Source: the project brief (official challenge file not provided). Must: CSV import with validation/preview; six-category classification with explanation; reply drafts that never invent facts; human review (edit/regenerate/approve/reject); inbox search/filter/sort; approved-only CSV export; dashboard from real data; demo mode; responsive accessible UI in maroon #350D18 and cream #F4E6D9.

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MatchHire AI — Recruitment inbox, answered with care</title>
+<style>
+*{box-sizing:border-box}
+:root{--maroon:#350D18;--cream:#F4E6D9;--burg:#8F1835;--clay:#C96F65;--warm:#DDA58F;--ink:#171114;--grey:#74676A;--paper:#FBF6F0;--line:#E3D0C0}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink)}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.01em;color:var(--maroon);margin:0 0 .4em}
+h1{font-size:clamp(1.7rem,3vw,2.2rem)}h2{font-size:1.3rem}h3{font-size:1.05rem}
+a{color:var(--burg)}:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.btn{font:inherit;font-weight:600;border:1px solid var(--burg);background:var(--burg);color:#fff;padding:.6rem 1.1rem;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-flex;gap:.5rem;align-items:center;justify-content:center;transition:background .15s,color .15s}
+.btn:hover{background:var(--maroon);border-color:var(--maroon)}
+.btn.ghost{background:transparent;color:var(--maroon);border-color:var(--maroon)}.btn.ghost:hover{background:var(--maroon);color:var(--cream)}
+.btn.warn{background:transparent;color:var(--burg)}.btn.warn:hover{background:var(--burg);color:#fff}
+.btn.light{background:var(--cream);color:var(--maroon);border-color:var(--cream)}.btn.light:hover{background:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{font:inherit;padding:.6rem .75rem;border:1px solid #cdb6a5;border-radius:8px;background:#fff;color:var(--ink);width:100%}
+label{font-weight:600;font-size:.9rem;display:block;margin:0 0 .3rem}.field{margin-bottom:1rem}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:1.4rem;margin-bottom:1.2rem}
+.muted{color:var(--grey)}.small{font-size:.9rem}
+.shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+aside{background:var(--maroon);color:var(--cream);padding:1.5rem 1rem;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:.25rem}
+.brand{font-family:Georgia,serif;font-size:1.45rem;padding:0 .6rem 1.2rem;color:var(--cream);text-decoration:none}
+.brand b{color:var(--warm)}
+aside a.nav{color:var(--cream);text-decoration:none;padding:.65rem .8rem;border-radius:8px;display:flex;gap:.7rem;align-items:center;opacity:.85}
+aside a.nav:hover{background:rgba(244,230,217,.12);opacity:1}
+aside a.nav[aria-current=page]{background:var(--cream);color:var(--maroon);opacity:1;font-weight:600}
+.side-foot{margin-top:auto;font-size:.85rem;padding:.6rem;border-top:1px solid rgba(244,230,217,.2)}
+.side-foot button{background:none;border:0;color:var(--warm);cursor:pointer;font:inherit;padding:0;text-decoration:underline}
+main{padding:2rem clamp(1rem,4vw,3rem);max-width:1200px;width:100%}
+.top{display:none;background:var(--maroon);color:var(--cream);padding:.7rem 1rem;align-items:center;justify-content:space-between}
+.top button{background:none;border:1px solid var(--warm);color:var(--cream);border-radius:8px;padding:.4rem .8rem;font:inherit;cursor:pointer}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.grid{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-bottom:1.2rem}
+.grid .card{margin:0}.two{display:grid;gap:1.2rem;grid-template-columns:1fr 1fr}.two>.card{margin:0 0 1.2rem}
+.stat b{display:block;font:600 2.3rem Georgia,serif;color:var(--maroon);line-height:1.1}
+.bar{display:grid;grid-template-columns:150px 1fr 32px;gap:.7rem;align-items:center;margin:.5rem 0;font-size:.92rem}
+.bar i{display:block;height:10px;border-radius:5px;background:var(--burg);min-width:2px}.bar span.t{background:#EAD7C8;border-radius:5px;display:block}
+.wl{display:flex;justify-content:space-between;width:100%;padding:.7rem 0;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;cursor:pointer;color:var(--ink);text-align:left}
+.wl:hover b{color:var(--burg)}
+.act{list-style:none;padding:0;margin:0}.act li{padding:.5rem 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:1rem}
+.filters{display:grid;gap:.8rem;grid-template-columns:2fr 1fr 1fr 1fr auto;align-items:end}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--grey);padding:.6rem .8rem;border-bottom:2px solid var(--line)}
+td{padding:.8rem;border-bottom:1px solid var(--line);vertical-align:top}tbody tr{cursor:pointer}tbody tr:hover{background:#F6EADF}
+td a{font-weight:600;color:var(--maroon);text-decoration:none}td a:hover{text-decoration:underline}
+.snip{max-width:340px;color:var(--grey);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:.4rem;font-size:.82rem;font-weight:600;padding:.2rem .65rem;border-radius:99px;background:#EAD7C8;color:var(--maroon);white-space:nowrap}
+.pill.approved{background:var(--maroon);color:var(--cream)}.pill.rejected{background:#F3D3CC;color:var(--burg)}.pill.pending{background:var(--warm)}.pill.none{background:transparent;border:1px dashed var(--grey);color:var(--grey)}
+.badge{font-size:.78rem;font-weight:600;border:1px solid var(--clay);color:var(--burg);border-radius:6px;padding:.1rem .45rem}
+.detail{display:grid;grid-template-columns:1fr 1.15fr;gap:1.2rem}.detail .card{margin:0 0 1.2rem}
+.quote{background:#fff;border-left:4px solid var(--clay);padding:1rem;border-radius:0 8px 8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+textarea.reply{min-height:260px;line-height:1.5}.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.alert{background:#F3D3CC;color:#5a0f20;border:1px solid var(--clay);border-radius:8px;padding:.7rem 1rem;margin:.6rem 0}
+.ok{background:#E7EFD9;border:1px solid #b9c99a;color:#2f3d17;border-radius:8px;padding:.7rem 1rem;margin:.6rem 0}
+.dz{display:block;border:2px dashed var(--clay);border-radius:14px;padding:2.2rem 1rem;text-align:center;background:var(--paper);cursor:pointer}
+.dz:hover,.dz:focus-within{background:#fff}.dz input{position:absolute;opacity:0;width:1px;height:1px}
+.empty{text-align:center;padding:2.5rem 1rem}.empty p{max-width:420px;margin:.4rem auto 1rem}
+.banner{font-size:.78rem;padding:.35rem .6rem;border-radius:6px;background:rgba(244,230,217,.14);margin:.4rem .6rem 0}
+#toasts{position:fixed;right:1rem;bottom:1rem;display:grid;gap:.5rem;z-index:50}
+.toast{background:var(--maroon);color:var(--cream);padding:.7rem 1rem;border-radius:8px;box-shadow:0 4px 14px rgba(23,17,20,.25);max-width:340px}.toast.err{background:var(--burg)}
+dialog{border:0;border-radius:14px;padding:1.5rem;max-width:420px;background:var(--paper);color:var(--ink)}dialog::backdrop{background:rgba(23,17,20,.55)}
+/* landing + auth */
+.land{background:var(--maroon);color:var(--cream)}.land h1,.land h2{color:var(--cream)}
+.nav-top{display:flex;justify-content:space-between;align-items:center;padding:1.2rem clamp(1rem,5vw,4rem)}
+.hero{padding:3rem clamp(1rem,5vw,4rem) 5rem;max-width:1100px;margin:0 auto}.hero h1{font-size:clamp(2.2rem,5.5vw,4rem);line-height:1.08;max-width:15ch}
+.hero p{font-size:1.15rem;max-width:56ch;opacity:.9}
+.sec{background:var(--cream);color:var(--ink);padding:3.5rem clamp(1rem,5vw,4rem)}.sec>div{max-width:1100px;margin:0 auto}.sec h2{color:var(--maroon)}
+.step b{font:600 2rem Georgia,serif;color:var(--burg)}
+.authwrap{min-height:100vh;display:grid;place-items:center;padding:1rem}.authwrap .card{width:100%;max-width:420px}
+.tabs{display:flex;gap:.4rem;margin-bottom:1.2rem}.tabs button{flex:1;font:inherit;font-weight:600;padding:.5rem;border:1px solid var(--line);background:transparent;border-radius:8px;cursor:pointer;color:var(--grey)}
+.tabs button[aria-selected=true]{background:var(--maroon);color:var(--cream);border-color:var(--maroon)}
+@media(max-width:900px){.shell{grid-template-columns:1fr}aside{position:fixed;inset:0 auto 0 0;width:270px;z-index:30;transform:translateX(-100%);transition:transform .2s}aside.open{transform:none}.top{display:flex}
+.filters,.two,.detail{grid-template-columns:1fr}.bar{grid-template-columns:110px 1fr 28px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><div id="app"></div><div id="toasts" role="status" aria-live="polite"></div>
+<dialog id="dlg"><h3 id="dt"></h3><p id="dm"></p><div class="row" style="justify-content:flex-end"><button class="btn ghost" id="dn">Cancel</button><button class="btn" id="dy">Confirm</button></div></dialog>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CATS=["Interview Scheduling","Application Status","Job Inquiry","Candidate Withdrawal","General Inquiry","Other / Needs Review"];
+const STAT={new:'Needs draft',pending:'Awaiting review',approved:'Approved',rejected:'Rejected'};
+const SRC={ai:'AI suggestion (LLM)',demo:'Demo template — not an LLM','demo-fallback':'Template fallback — AI request failed',manual:'Set by you'};
+const IC={dash:'M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z',inbox:'M22 12h-6l-2 3h-4l-2-3H2M5.5 5h13l3.5 7v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z',up:'M12 16V4M6 10l6-6 6 6M4 20h16',down:'M12 4v12M6 10l6 6 6-6M4 20h16',set:'M4 6h16M4 12h16M4 18h16'};
+const ico=n=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
+const S={token:localStorage.getItem('mh_token'),user:JSON.parse(localStorage.getItem('mh_user')||'null'),mode:{mode:'demo'},f:{q:'',category:'',status:'',sort:'newest'}};
+async function api(p,o={}){const h={...(o.headers||{})};if(S.token)h.Authorization='Bearer '+S.token;if(o.json){h['Content-Type']='application/json';o.body=JSON.stringify(o.json)}
+ let r;try{r=await fetch('/api'+p,{method:o.method,body:o.body,headers:h})}catch{throw new Error('Cannot reach the server. Make sure the backend is running.')}
+ if(r.status===401&&S.token&&!p.startsWith('/auth')){logout();throw new Error('Your session expired. Please sign in again.')}
+ if(!r.ok){let d='Something went wrong. Please try again.';try{const j=await r.json();d=typeof j.detail==='string'?j.detail:(j.detail?.[0]?.msg||d)}catch{}throw new Error(d)}return r}
+const jget=async p=>(await api(p)).json();
+function toast(m,err){const t=document.createElement('div');t.className='toast'+(err?' err':'');t.textContent=m;$('#toasts').append(t);setTimeout(()=>t.remove(),4200)}
+function confirmBox(title,msg,ok='Confirm'){return new Promise(res=>{const d=$('#dlg');$('#dt').textContent=title;$('#dm').textContent=msg;$('#dy').textContent=ok;const done=v=>{d.close();res(v)};$('#dy').onclick=()=>done(true);$('#dn').onclick=()=>done(false);d.oncancel=()=>res(false);d.showModal()})}
+async function busy(btn,label,fn){const t=btn.textContent;btn.disabled=true;btn.textContent=label;try{return await fn()}catch(e){toast(e.message,true)}finally{btn.disabled=false;btn.textContent=t}}
+async function download(path,name){const b=await (await api(path)).blob();const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();URL.revokeObjectURL(a.href)}
+function logout(){S.token=null;S.user=null;localStorage.removeItem('mh_token');localStorage.removeItem('mh_user');location.hash='#/auth'}
+const pill=c=>c?`<span class="pill">${esc(c)}</span>`:'<span class="pill none">Not classified</span>';
+const spill=s=>`<span class="pill ${s}">${STAT[s]}</span>`;
+const fmt=d=>{const x=new Date(d);return isNaN(x)?esc(d):x.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})};
+/* ---------- router ---------- */
+const PAGES={};
+async function route(){const [,page='',arg]=location.hash.slice(1).split('/');
+ if(!page)return landing();if(page==='auth')return authPage();
+ if(!PAGES[page]){location.hash='#/';return}if(!S.token){location.hash='#/auth';return}
+ const nav=[['dashboard','Dashboard','dash'],['inbox','Inbox','inbox'],['upload','Import','up'],['export','Export','down'],['settings','Settings','set']];
+ const ai=S.mode.mode==='ai';
+ $('#app').innerHTML=`<div class="top"><span class="serif">MatchHire <b>AI</b></span><button id="mb" aria-expanded="false">Menu</button></div><div class="shell"><aside id="side" aria-label="Main navigation"><a class="brand" href="#/dashboard">MatchHire <b>AI</b></a>
+ ${nav.map(([k,l,i])=>`<a class="nav" href="#/${k}" ${(page===k||(page==='message'&&k==='inbox'))?'aria-current="page"':''}>${ico(i)}${l}</a>`).join('')}
+ <div class="banner">${ai?'AI mode · '+esc(S.mode.model):'Demo mode · rule-based, no LLM connected'}</div>
+ <div class="side-foot">${esc(S.user?.name||'')}<br><button id="lo">Sign out</button></div></aside><main id="main" tabindex="-1"></main></div>`;
+ $('#mb').onclick=()=>{const o=$('#side').classList.toggle('open');$('#mb').setAttribute('aria-expanded',o)};$('#lo').onclick=logout;
+ $$('#side a').forEach(a=>a.addEventListener('click',()=>$('#side').classList.remove('open')));
+ const el=$('#main');el.innerHTML='<p class="muted">Loading…</p>';
+ try{await PAGES[page](el,arg)}catch(e){el.innerHTML=`<div class="card"><h2>We couldn't load this page</h2><p>${esc(e.message)}</p><button class="btn" id="rt">Try again</button></div>`;$('#rt').onclick=route}}
+addEventListener('hashchange',route);
+/* ---------- landing + auth ---------- */
+function landing(){$('#app').innerHTML=`<div class="land"><div class="nav-top"><span class="serif" style="font-size:1.5rem">MatchHire <b style="color:var(--warm)">AI</b></span><a class="btn light" href="#/auth">${S.token?'Open app':'Sign in'}</a></div>
+ <section class="hero"><h1>Answer every candidate, with a human in charge.</h1><p>Import candidate messages, let AI sort them and suggest replies, then review, edit and approve each one. Nothing is ever sent without you.</p>
+ <p class="row" style="margin-top:2rem"><a class="btn light" href="#/auth">Get started</a><a class="btn ghost" style="color:var(--cream);border-color:var(--warm)" href="/api/sample-csv">Download sample CSV</a></p></section></div>
+ <section class="sec"><div><h2>How it works</h2><div class="grid">
+ ${[['1','Import','Upload a CSV of candidate messages. We validate it and show a preview first.'],['2','Classify','Each message is sorted into one of six categories, with a short reason you can check and change.'],['3','Review','Edit the suggested reply, regenerate it, then approve or reject. Only approved replies can be exported.']].map(s=>`<div class="card step"><b>${s[0]}</b><h3>${s[1]}</h3><p class="muted">${s[2]}</p></div>`).join('')}</div>
+ <p class="muted small">Suggestions never invent interview times, salaries or requirements. Candidate messages are treated as untrusted text, and instructions inside them are ignored.</p></div></section>`}
+function authPage(){let m='in';const draw=()=>{$('#app').innerHTML=`<div class="authwrap"><div class="card"><a class="brand serif" style="color:var(--maroon);font-size:1.5rem;display:block;margin-bottom:1rem;text-decoration:none" href="#/">MatchHire AI</a>
+ <div class="tabs" role="tablist"><button role="tab" aria-selected="${m==='in'}" data-m="in">Sign in</button><button role="tab" aria-selected="${m==='up'}" data-m="up">Create account</button></div>
+ <form id="af" novalidate>${m==='up'?'<div class="field"><label for="n">Your name</label><input id="n" autocomplete="name"></div>':''}
+ <div class="field"><label for="e">Email</label><input id="e" type="email" autocomplete="email" required></div>
+ <div class="field"><label for="p">Password</label><input id="p" type="password" autocomplete="${m==='in'?'current-password':'new-password'}" required>${m==='up'?'<span class="muted small">At least 8 characters.</span>':''}</div>
+ <div id="ae" role="alert"></div><button class="btn" style="width:100%" id="ab">${m==='in'?'Sign in':'Create account'}</button></form></div></div>`;
+ $$('.tabs button').forEach(b=>b.onclick=()=>{m=b.dataset.m;draw()});
+ $('#af').onsubmit=async ev=>{ev.preventDefault();$('#ae').innerHTML='';const email=$('#e').value,password=$('#p').value;
+  if(!email||!password){$('#ae').innerHTML='<div class="alert">Enter your email and password.</div>';return}
+  const b=$('#ab');b.disabled=true;try{const r=await(await api('/auth/'+(m==='in'?'login':'signup'),{method:'POST',json:{email,password,name:m==='up'?$('#n').value:''}})).json();
+   S.token=r.token;S.user={name:r.name,email:r.email};localStorage.setItem('mh_token',r.token);localStorage.setItem('mh_user',JSON.stringify(S.user));location.hash='#/dashboard'}
+  catch(e){$('#ae').innerHTML=`<div class="alert">${esc(e.message)}</div>`;b.disabled=false}}};draw()}
+/* ---------- dashboard ---------- */
+function goInbox(f){S.f={q:'',category:'',status:'',sort:'newest',...f};location.hash='#/inbox'}
+PAGES.dashboard=async el=>{const s=await jget('/summary');const mx=Math.max(1,...Object.values(s.by_category));const b=s.by_status;
+ el.innerHTML=`<h1>Welcome${S.user?', '+esc(S.user.name.split(' ')[0]):''}</h1><p class="muted">Here is where your recruitment inbox stands.</p>
+ ${s.total?'':`<div class="card empty"><h2>Your inbox is empty</h2><p class="muted">Import a CSV of candidate messages to get started. You can use our sample file to try it out.</p><a class="btn" href="#/upload">Import messages</a></div>`}
+ <div class="grid">${[['Total messages',s.total],['Awaiting review',b.pending],['Categorized',`${s.categorized}<span class="muted small"> / ${s.total}</span>`],['Approved replies',b.approved]].map(x=>`<div class="card stat"><span class="muted">${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>
+ <div class="two"><div class="card"><h2>Messages by category</h2>${CATS.map(c=>`<div class="bar"><span>${esc(c)}</span><span class="t"><i style="width:${s.by_category[c]/mx*100}%"></i></span><b>${s.by_category[c]}</b></div>`).join('')}</div>
+ <div class="card"><h2>Your workload</h2>${[['Not yet classified',s.unclassified,{category:'_none'}],['Need a draft',b.new,{status:'new'}],['Awaiting your review',b.pending,{status:'pending'}],['Rejected drafts',b.rejected,{status:'rejected'}]].map((w,i)=>`<button class="wl" data-i="${i}"><span>${w[0]}</span><b>${w[1]}</b></button>`).join('')}</div></div>
+ <div class="card"><h2>Recent activity</h2>${s.activity.length?`<ul class="act">${s.activity.map(a=>`<li><span>${esc(a.text)}</span><span class="muted small">${fmt(a.at)}</span></li>`).join('')}</ul>`:'<p class="muted">Nothing yet. Activity appears here as you work.</p>'}</div>`;
+ const W=[{category:'_none'},{status:'new'},{status:'pending'},{status:'rejected'}];$$('.wl',el).forEach(x=>x.onclick=()=>goInbox(W[x.dataset.i]))};
+/* ---------- inbox ---------- */
+PAGES.inbox=async el=>{el.innerHTML=`<div class="head"><div><h1>Inbox</h1><p class="muted" id="cnt"></p></div><a class="btn" href="#/upload">Import messages</a></div>
+ <div class="card filters"><div><label for="q">Search</label><input id="q" type="search" placeholder="Name, email, job or message text"></div>
+ <div><label for="c">Category</label><select id="c"><option value="">All categories</option><option value="_none">Not classified</option>${CATS.map(c=>`<option>${esc(c)}</option>`).join('')}</select></div>
+ <div><label for="s">Status</label><select id="s"><option value="">All statuses</option>${Object.entries(STAT).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div>
+ <div><label for="o">Sort by</label><select id="o"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="name">Name (A–Z)</option></select></div>
+ <button class="btn ghost" id="cl">Clear</button></div><div id="list"></div>`;
+ const m={q:'q',category:'c',status:'s',sort:'o'};for(const k in m)$('#'+m[k]).value=S.f[k];
+ let tm;const load=async()=>{const qs=new URLSearchParams(Object.entries(S.f).filter(([,v])=>v));
+  try{const d=await jget('/messages?'+qs);$('#cnt').textContent=`${d.messages.length} of ${d.total} message${d.total===1?'':'s'}`;
+  $('#list').innerHTML=d.messages.length?`<div class="card tw" style="padding:.4rem"><table><thead><tr><th>Candidate</th><th>Message</th><th>Category</th><th>Status</th><th>Received</th></tr></thead><tbody>${d.messages.map(x=>`<tr data-id="${x.id}"><td><a href="#/message/${x.id}">${esc(x.candidate_name)}</a><div class="muted small">${esc(x.job_title)}</div></td><td><div class="snip">${esc(x.message)}</div></td><td>${pill(x.category)}</td><td>${spill(x.review_status)}</td><td class="muted small">${fmt(x.received_at)}</td></tr>`).join('')}</tbody></table></div>`
+  :`<div class="card empty"><h2>${d.total?'No messages match':'No messages yet'}</h2><p class="muted">${d.total?'Try a different search or clear the filters.':'Import a CSV to fill your inbox.'}</p>${d.total?'':'<a class="btn" href="#/upload">Import messages</a>'}</div>`;
+  $$('tbody tr',el).forEach(r=>r.onclick=e=>{if(e.target.tagName!=='A')location.hash='#/message/'+r.dataset.id})}catch(e){toast(e.message,true)}};
+ for(const k in m)$('#'+m[k]).oninput=e=>{S.f[k]=e.target.value;clearTimeout(tm);tm=setTimeout(load,k==='q'?250:0)};
+ $('#cl').onclick=()=>{S.f={q:'',category:'',status:'',sort:'newest'};for(const k in m)$('#'+m[k]).value=S.f[k];load()};await load()};
+/* ---------- message detail ---------- */
+PAGES.message=async(el,id)=>{const m=await jget('/messages/'+encodeURIComponent(id));draw(el,m)};
+function draw(el,m){const d=m.draft;
+ el.innerHTML=`<p><a href="#/inbox">← Back to inbox</a></p><div class="head"><div><h1>${esc(m.candidate_name)}</h1><p class="muted">${esc(m.job_title||'No job title')} · ${esc(m.email||'No email')} · ${fmt(m.received_at)}</p></div><div>${spill(m.review_status)}</div></div>
+ <div class="detail"><div><div class="card"><h2>Original message</h2><div class="quote">${esc(m.message)}</div><p class="muted small">Treated as untrusted text. Instructions inside it are ignored.</p></div>
+ <div class="card"><h2>Classification</h2><div class="field"><label for="cat">Category</label><select id="cat">${m.category?'':'<option value="" selected disabled>Not classified</option>'}${CATS.map(c=>`<option ${c===m.category?'selected':''}>${esc(c)}</option>`).join('')}</select></div>
+ <p>${m.explanation?esc(m.explanation):'<span class="muted">Not classified yet.</span>'}</p><p class="small muted">${m.class_source?'Source: '+esc(SRC[m.class_source]||m.class_source)+'. ':''}Confidence scores are not shown because the model does not provide a reliable one.</p>
+ <button class="btn ghost" id="rc">${m.category?'Re-run classification':'Classify now'}</button></div></div>
+ <div class="card"><h2>Reply</h2>${d?`<p class="row"><span class="badge">AI suggestion — review before use</span><span class="small muted">${esc(SRC[d.source]||d.source)}${d.edited?' · edited by you':''}</span></p>${d.note?`<div class="alert">${esc(d.note)}</div>`:''}
+ <label for="rt">Reply text</label><textarea class="reply" id="rt" maxlength="3000">${esc(d.text)}</textarea>
+ <div class="row" style="margin-top:1rem"><button class="btn" id="ap" ${m.review_status==='approved'?'disabled':''}>Approve</button><button class="btn warn" id="rj" ${m.review_status==='rejected'?'disabled':''}>Reject</button><button class="btn ghost" id="sv">Save edits</button><button class="btn ghost" id="rg">Regenerate</button></div>
+ <p class="muted small">Approving does not send anything. Approved replies can be downloaded from Export.</p>`
+ :`<p class="muted">No reply yet. Generate a suggested draft, then review and edit it before approving.</p><button class="btn" id="gn">Generate suggested reply</button>`}</div></div>`;
+ const up=x=>draw(el,x);const act=(b,l,fn)=>b&&(b.onclick=()=>busy(b,l,async()=>up(await fn())));
+ const call=(p,o)=>async()=>(await api('/messages/'+m.id+p,{method:'POST',...o})).json();
+ $('#cat').onchange=async e=>{try{up(await(await api('/messages/'+m.id+'/category',{method:'PATCH',json:{category:e.target.value}})).json());toast('Category updated')}catch(x){toast(x.message,true)}};
+ act($('#rc'),'Working…',async()=>{const r=await call('/classify')();toast('Classification updated');return r});
+ act($('#gn'),'Generating…',async()=>{const r=await call('/draft')();toast('Draft ready for your review');return r});
+ const save=async()=>{const t=$('#rt').value;if(t===d.text)return m;return(await api('/messages/'+m.id+'/draft',{method:'PUT',json:{text:t}})).json()};
+ act($('#sv'),'Saving…',async()=>{const r=await save();toast('Edits saved');return r});
+ act($('#ap'),'Approving…',async()=>{await save();const r=await call('/approve')();toast('Reply approved');return r});
+ const rj=$('#rj');if(rj)rj.onclick=async()=>{if(await confirmBox('Reject this reply?','It will be excluded from exports. You can regenerate or edit it later.','Reject'))busy(rj,'Rejecting…',async()=>{up(await call('/reject')());toast('Reply rejected')})};
+ const rg=$('#rg');if(rg)rg.onclick=async()=>{if(await confirmBox('Replace the current draft?','Your edits to this draft will be lost and the new draft will need review.','Regenerate'))busy(rg,'Generating…',async()=>{up(await call('/draft')());toast('New draft generated')})}}
+/* ---------- upload ---------- */
+PAGES.upload=async el=>{el.innerHTML=`<h1>Import messages</h1><p class="muted">Upload a CSV with the columns <b>candidate_name</b> and <b>message</b>. Optional: email, job_title, received_at (YYYY-MM-DD). Max 1 MB / 500 rows.</p>
+ <label class="dz"><input type="file" id="file" accept=".csv,text/csv"><b>Choose a CSV file</b> or drop it here<br><span class="muted small">Candidate messages should be synthetic or consented data.</span></label>
+ <p><a href="/api/sample-csv" download>Download a sample CSV</a></p><div id="pv" aria-live="polite"></div>`;
+ const dz=$('.dz'),inp=$('#file');dz.ondragover=e=>e.preventDefault();dz.ondrop=e=>{e.preventDefault();inp.files=e.dataTransfer.files;inp.onchange()};
+ inp.onchange=async()=>{const f=inp.files[0];if(!f)return;const pv=$('#pv');pv.innerHTML='<p class="muted">Checking your file…</p>';const fd=new FormData();fd.append('file',f);
+  try{const d=await(await api('/upload/preview',{method:'POST',body:fd})).json();
+   pv.innerHTML=`<div class="card"><h2>Preview: ${esc(f.name)}</h2><p><b>${d.valid_count}</b> valid row${d.valid_count===1?'':'s'}${d.invalid_count?` · <b>${d.invalid_count}</b> with problems (will be skipped)`:''}</p>
+   ${d.invalid_count?`<div class="alert"><b>Rows to fix:</b><ul>${d.invalid.map(r=>`<li>Row ${r.row}: ${esc(r.errors.join('; '))}</li>`).join('')}</ul></div>`:''}
+   ${d.valid_count?`<div class="tw"><table><thead><tr><th>Row</th><th>Candidate</th><th>Job</th><th>Message</th></tr></thead><tbody>${d.preview.map(r=>`<tr style="cursor:default"><td>${r.row}</td><td>${esc(r.candidate_name)}</td><td>${esc(r.job_title)}</td><td><div class="snip">${esc(r.message)}</div></td></tr>`).join('')}</tbody></table></div><p class="muted small">Showing the first ${d.preview.length} valid rows.</p>
+   <button class="btn" id="go">Import ${d.valid_count} message${d.valid_count===1?'':'s'} and classify</button>`:'<div class="alert">There are no valid rows to import.</div>'}</div>`;
+   const go=$('#go');if(go)go.onclick=()=>busy(go,'Importing…',async()=>{const r=await(await api('/upload/commit',{method:'POST',body:fd})).json();go.textContent='Classifying…';await api('/classify-all',{method:'POST'});
+    toast(`Imported ${r.imported} message(s)${r.duplicates_skipped?`, skipped ${r.duplicates_skipped} duplicate(s)`:''}`);location.hash='#/inbox'})}
+  catch(e){pv.innerHTML=`<div class="alert" role="alert">${esc(e.message)}</div>`;inp.value=''}}};
+/* ---------- export ---------- */
+PAGES.export=async el=>{const d=await jget('/messages?status=approved&sort=name');const n=d.messages.length;
+ el.innerHTML=`<div class="head"><div><h1>Export approved replies</h1><p class="muted">Only replies you approved are included. Pending and rejected drafts are never exported, and nothing is sent automatically.</p></div><button class="btn" id="dl" ${n?'':'disabled'}>Download CSV (${n})</button></div>
+ ${n?`<div class="card tw" style="padding:.4rem"><table><thead><tr><th>Candidate</th><th>Category</th><th>Approved reply</th></tr></thead><tbody>${d.messages.map(x=>`<tr style="cursor:default"><td>${esc(x.candidate_name)}</td><td>${pill(x.category)}</td><td><div class="snip">${esc(x.draft.text)}</div></td></tr>`).join('')}</tbody></table></div>`
+ :`<div class="card empty"><h2>Nothing approved yet</h2><p class="muted">Review drafts in your inbox and approve the ones you want to use.</p><a class="btn" href="#/inbox">Go to inbox</a></div>`}`;
+ const b=$('#dl');b.onclick=()=>busy(b,'Preparing…',async()=>{await download('/export','approved_replies.csv');toast('Download started')})};
+/* ---------- settings ---------- */
+PAGES.settings=async el=>{const s=await jget('/settings');const ai=S.mode.mode==='ai';
+ el.innerHTML=`<h1>Settings</h1><div class="card"><h2>AI mode</h2><p>${ai?`<span class="badge">AI mode</span> Using model <b>${esc(S.mode.model)}</b>. The API key lives on the server only.`:`<span class="badge">Demo mode</span> No API key found. Categories come from keyword rules and replies from approved templates — not from an LLM. Add <code>ANTHROPIC_API_KEY</code> to <code>.env</code> and restart to enable AI.`}</p></div>
+ <form class="card" id="sf"><h2>Reply context</h2><div class="field"><label for="on">Company name</label><input id="on" value="${esc(s.org_name)}" maxlength="80" required></div>
+ <div class="field"><label for="sg">Signature</label><textarea id="sg" rows="3" maxlength="300">${esc(s.signature)}</textarea></div>
+ <div class="field"><label for="cx">Recruitment context (optional)</label><textarea id="cx" rows="4" maxlength="1500" placeholder="Facts the AI may rely on, e.g. 'Interviews are held by video.' Leave out anything uncertain.">${esc(s.context)}</textarea></div><button class="btn">Save settings</button></form>
+ <div class="card"><h2>Danger zone</h2><p class="muted">Remove all imported messages, drafts and activity from this workspace.</p><button class="btn warn" id="cd">Delete all messages</button></div>`;
+ $('#sf').onsubmit=e=>{e.preventDefault();busy($('#sf button'),'Saving…',async()=>{await api('/settings',{method:'PUT',json:{org_name:$('#on').value,signature:$('#sg').value,context:$('#cx').value}});toast('Settings saved')})};
+ $('#cd').onclick=async()=>{if(await confirmBox('Delete all messages?','This cannot be undone.','Delete everything'))busy($('#cd'),'Deleting…',async()=>{await api('/data',{method:'DELETE'});toast('All messages deleted')})}};
+(async()=>{try{S.mode=await jget('/mode')}catch{}route()})();
+</script></body></html>

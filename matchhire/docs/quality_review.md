@@ -1,0 +1,3 @@
+# Quality and security review
+Done: server-side-only API key; untrusted-input prompt framing; output validation with fallback; upload type/size/row/encoding limits; PBKDF2 password hashing; HTML escaping of rendered data; approval enforced server-side; export formula-injection guard.
+Known limitations: UI untested in a real browser; single shared workspace (all accounts see the same messages); sessions in memory (restart signs users out); JSON-file storage without concurrency control; bulk AI classification is sequential (up to 500 rows can be slow); no rate limiting or password reset; confidence scores intentionally not shown; token kept in localStorage; the official Match Hire challenge document was not available, so compliance with it is **unverified**.
